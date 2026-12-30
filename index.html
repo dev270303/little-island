@@ -10,7 +10,7 @@
 const no=()=>{w.textContent='This gift opens only with its full link. Please tap the original link again.'};if(!k)return no();
 let key;try{key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])}catch(e){return no()}
 const get=async n=>{let r;for(let i=0;i<3;i++){try{r=await fetch('a/'+n);if(r.ok)break}catch(e){}await new Promise(z=>setTimeout(z,700))}if(!r||!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())},open=b=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));
-let raw;try{raw=await get('e80a6802c02676bf7494')}catch(e){w.textContent='The connection dropped. Please refresh the page.';return}
+let raw;try{raw=await get('c896f8d918664621b51b')}catch(e){w.textContent='The connection dropped. Please refresh the page.';return}
 let d;try{d=JSON.parse(new TextDecoder().decode(await open(raw)))}catch(e){return no()}
 const T={jpg:'image/jpeg',mp4:'video/mp4',json:'application/json',mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg'},C={};window.__asset=p=>C[p]??=(async()=>URL.createObjectURL(new Blob([await open(await get(d.files[p]))],{type:T[p.split('.').pop()]})))();
 document.title=d.title;document.body.innerHTML=d.html;const s=document.createElement('script');s.src=URL.createObjectURL(new Blob([d.js],{type:'text/javascript'}));document.body.append(s)})()</script></body></html>
