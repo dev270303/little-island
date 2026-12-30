@@ -3,14 +3,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#1a0d33">
 <meta property="og:title" content="A little surprise"><meta property="og:description" content="Open me with the sound on.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 28C4 19 3 12 6 8s8-3 10 2c2-5 7-6 10-2s2 11-10 20z' fill='%23ff93b4'/></svg>">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://www.youtube.com"><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Sacramento&family=Yatra+One&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Sacramento&family=Yatra+One&display=swap" rel="stylesheet">
 <style>html,body{height:100%;margin:0;background:#1a0d33;color:#fff4ea;font:18px/1.5 Mukta,system-ui,sans-serif}#w{height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}#w p{max-width:28ch}</style></head>
 <body><div id="w"><p>Something is being unwrapped...</p></div>
 <script>(async()=>{const w=document.querySelector('#w p'),S='gift-key';let k=location.hash.slice(1);try{if(k)localStorage.setItem(S,k);else k=localStorage.getItem(S)||''}catch(e){}
 const no=()=>{w.textContent='This gift opens only with its full link. Please tap the original link again.'};if(!k)return no();
 let key;try{key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])}catch(e){return no()}
 const get=async n=>{let r;for(let i=0;i<3;i++){try{r=await fetch('a/'+n);if(r.ok)break}catch(e){}await new Promise(z=>setTimeout(z,700))}if(!r||!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())},open=b=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));
-let raw;try{raw=await get('c896f8d918664621b51b')}catch(e){w.textContent='The connection dropped. Please refresh the page.';return}
+let raw;try{raw=await get('675fc25df0da8a7763e3')}catch(e){w.textContent='The connection dropped. Please refresh the page.';return}
 let d;try{d=JSON.parse(new TextDecoder().decode(await open(raw)))}catch(e){return no()}
-const T={jpg:'image/jpeg',mp4:'video/mp4',json:'application/json',mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg'},C={};window.__asset=p=>C[p]??=(async()=>URL.createObjectURL(new Blob([await open(await get(d.files[p]))],{type:T[p.split('.').pop()]})))();
+const T={jpg:'image/jpeg',webp:'image/webp',glb:'model/gltf-binary',mp4:'video/mp4',json:'application/json',mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg'},C={};window.__asset=p=>C[p]??=(async()=>URL.createObjectURL(new Blob([await open(await get(d.files[p]))],{type:T[p.split('.').pop()]})))();
 document.title=d.title;document.body.innerHTML=d.html;const s=document.createElement('script');s.src=URL.createObjectURL(new Blob([d.js],{type:'text/javascript'}));document.body.append(s)})()</script></body></html>
